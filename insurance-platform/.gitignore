@@ -1,0 +1,23 @@
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.db
+backend/uploads/documents/*
+backend/uploads/claims/*
+!backend/uploads/documents/.gitkeep
+!backend/uploads/claims/.gitkeep
+backend/reports/*
+!backend/reports/.gitkeep
+backend/migrations/versions/*
+*.pyc
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

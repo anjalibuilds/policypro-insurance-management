@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Background */
+  --color-paper: #F8FAFC;
+  --color-paper-dim: #EEF2F7;
+
+  /* Text */
+  --color-ink-950: #0F172A;
+  --color-ink-900: #1E293B;
+  --color-ink-800: #334155;
+  --color-ink-700: #475569;
+  --color-ink-600: #64748B;
+
+  /* Neutral */
+  --color-slate-400: #94A3B8;
+  --color-slate-300: #CBD5E1;
+
+  /* Primary Blue */
+  --color-gold-600: #2563EB;
+  --color-gold-500: #3B82F6;
+  --color-gold-400: #60A5FA;
+  --color-gold-100: #DBEAFE;
+
+  /* Success */
+  --color-sage-700: #0F766E;
+  --color-sage-600: #14B8A6;
+  --color-sage-100: #CCFBF1;
+
+  /* Danger */
+  --color-rust-600: #DC2626;
+  --color-rust-500: #EF4444;
+  --color-rust-100: #FEE2E2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background: var(--color-ink-950);
+  color: white;
+}
+
+::selection {
+  background: #2563EB;
+  color: white;
+}
+
+/* ---------------- Status Badge ---------------- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+
+  padding: .38rem .85rem;
+  border-radius: 999px;
+
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: .04em;
+
+  border: none;
+  outline: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.stamp::before{
+    content:'';
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+/* Success */
+
+.stamp-active,
+.stamp-approved,
+.stamp-paid,
+.stamp-verified{
+    background:#D1FAE5;
+    color:#059669;
+}
+
+/* Pending */
+
+.stamp-pending,
+.stamp-renewed{
+    background:#FEF3C7;
+    color:#D97706;
+}
+
+/* Error */
+
+.stamp-expired,
+.stamp-rejected,
+.stamp-overdue,
+.stamp-cancelled{
+    background:#FEE2E2;
+    color:#DC2626;
+}
+
+/* Dark */
+
+.dark .stamp-active,
+.dark .stamp-approved,
+.dark .stamp-paid,
+.dark .stamp-verified{
+    background:#134E4A;
+    color:#5EEAD4;
+}
+
+.dark .stamp-pending,
+.dark .stamp-renewed{
+    background:#78350F;
+    color:#FCD34D;
+}
+
+.dark .stamp-expired,
+.dark .stamp-rejected,
+.dark .stamp-overdue,
+.dark .stamp-cancelled{
+    background:#7F1D1D;
+    color:#FCA5A5;
+}
+
+/* Divider */
+
+.ledger-rule{
+    width:100%;
+    height:1px;
+    background:#E2E8F0;
+}
+
+.dark .ledger-rule{
+    background:#334155;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#94A3B8;
+    border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#64748B;
+}
+
+.dark ::-webkit-scrollbar-thumb{
+    background:#475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover{
+    background:#64748B;
+}
+
+/* Smooth transitions */
+
+*{
+    transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+/* Card */
+
+.card{
+    background:white;
+    border-radius:18px;
+    border:1px solid #E2E8F0;
+    box-shadow:
+    0 4px 10px rgba(0,0,0,.04);
+}
+
+.dark .card{
+    background:#162033;
+    border-color:#243449;
+}
+
+/* Button */
+
+.btn-primary{
+    background:#2563EB;
+    color:white;
+    border-radius:12px;
+    padding:.7rem 1.2rem;
+    font-weight:600;
+}
+
+.btn-primary:hover{
+    background:#1D4ED8;
+}
+
+/* Tables */
+
+table{
+    border-collapse:collapse;
+}
+
+th{
+    font-weight:600;
+    color:#334155;
+}
+
+td{
+    color:#475569;
+}
+
+.dark th{
+    color:#CBD5E1;
+}
+
+.dark td{
+    color:#94A3B8;
+}
+
+/* Reduce Motion */
+
+@media (prefers-reduced-motion: reduce){
+
+*,
+*::before,
+*::after{
+
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+
+}
+
+}
